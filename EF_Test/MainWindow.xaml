@@ -6,7 +6,12 @@
         xmlns:local="clr-namespace:EF_Test"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+    <StackPanel>
+        <DataGrid x:Name="StudentGrid" AutoGenerateColumns="True" Height="250">
+            
+        </DataGrid>
+        <Button Content="Сохранить" Click="Save_Click"></Button>
+        <Button Content="Добавить" Click="Add_Click"></Button>
+        <Button Content="Удалить" Click="Del_Click"></Button>
+    </StackPanel>
 </Window>
