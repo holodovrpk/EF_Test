@@ -1,0 +1,118 @@
+﻿<!-- Окно добавления студента -->
+<Window x:Class="EF_Test.Windows.AddStudentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EF_Test.Windows"
+        mc:Ignorable="d"
+        Title="Добавить студента"            
+    Height="300" Width="400" 
+    WindowStartupLocation="CenterOwner"   
+    ResizeMode="NoResize">
+   
+
+    <!-- 
+        Grid — основной контейнер для элементов.
+        Margin="15" — отступ от краёв окна, чтобы элементы не прилипали к границам.
+    -->
+    <Grid Margin="15">
+
+        <!-- 
+            Задаём 5 строк: 
+            4 для полей (Имя, Год, Телефон, Группа),
+            и одну для кнопок.
+            Height="Auto" — строка занимает место только по содержимому.
+        -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================================================== -->
+        <!-- Поле: Имя -->
+        <!-- ===================================================== -->
+        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+            <!-- Подпись -->
+            <TextBlock Text="Имя:" Width="120" VerticalAlignment="Center"/>
+            <!-- 
+                TextBox для ввода имени студента.
+                Text="{Binding Name}" — связь со свойством Name объекта Student, 
+                который передаётся через DataContext из MainWindow.
+                Так как мы не указали Mode, по умолчанию TextBox использует TwoWay Binding (двусторонний).
+            -->
+            <TextBox Text="{Binding Name}" Width="220"/>
+        </StackPanel>
+
+        <!-- ===================================================== -->
+        <!-- Поле: Год рождения -->
+        <!-- ===================================================== -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0 10 0 0">
+            <TextBlock Text="Год рождения:" Width="120" VerticalAlignment="Center"/>
+            <!-- 
+                Привязка к свойству Year.
+                При вводе данных значение автоматически сохраняется в объекте Student.Year.
+            -->
+            <TextBox Text="{Binding Year}" Width="220"/>
+        </StackPanel>
+
+        <!-- ===================================================== -->
+        <!-- Поле: Телефон -->
+        <!-- ===================================================== -->
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0 10 0 0">
+            <TextBlock Text="Телефон:" Width="120" VerticalAlignment="Center"/>
+            <!-- Привязка к свойству Phone студента -->
+            <TextBox Text="{Binding Phone}" Width="220"/>
+        </StackPanel>
+
+        <!-- ===================================================== -->
+        <!-- Поле: Группа (ComboBox) -->
+        <!-- ===================================================== -->
+        <StackPanel Orientation="Horizontal" Grid.Row="3" Margin="0 10 0 0">
+            <TextBlock Text="Группа:" Width="120" VerticalAlignment="Center"/>
+
+            <!-- 
+                ComboBox для выбора группы.
+                x:Name="GroupBox" — нужно, чтобы в коде (AddStudentWindow.xaml.cs)
+                можно было задать ItemsSource = список групп из базы.
+
+                DisplayMemberPath="Name" — отображает пользователю название группы.
+                SelectedValuePath="GroupId" — внутреннее значение (SelectedValue) — это числовой ID группы.
+                SelectedValue="{Binding GroupId}" — связывает выбранную группу с полем GroupId в Student.
+                
+                Mode=TwoWay — изменение выбора сразу записывается в GroupId.
+                UpdateSourceTrigger=PropertyChanged — обновление происходит мгновенно при выборе, 
+                а не при потере фокуса.
+            -->
+            <ComboBox x:Name="GroupBox"
+                      Width="220"
+                      DisplayMemberPath="Name"
+                      SelectedValuePath="GroupId"
+                      SelectedValue="{Binding GroupId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      />
+        </StackPanel>
+
+        <!-- ===================================================== -->
+        <!-- Кнопки управления -->
+        <!-- ===================================================== -->
+        <StackPanel Orientation="Horizontal" Grid.Row="4" Margin="0 20 0 0" HorizontalAlignment="Right">
+
+            <!-- 
+                Кнопка "Отмена":
+                Закрывает окно без сохранения.
+                Click="Cancel_Click" — обработчик в AddStudentWindow.xaml.cs.
+            -->
+            <Button Content="Отмена" Width="100" Margin="0 0 10 0" Click="Cancel_Click"/>
+
+            <!-- 
+                Кнопка "Добавить":
+                Проверяет поля, создаёт нового студента и устанавливает DialogResult = true,
+                чтобы главное окно поняло, что данные готовы к сохранению.
+            -->
+            <Button Content="Добавить" Width="100" Click="Add_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
